@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thunder Bolt – FAnRoC</title>
+<meta name="claude:search" content="Trang web của đội robot học sinh Thunder Bolt dự thi bảng Robotics, có mô hình 3D robot bánh mecanum lái thử được ngay trên trang. Giới thiệu thiết kế robot, chiến thuật bốn nhiệm vụ, danh sách linh kiện và chi phí, và đội hình bốn thành viên. Phong cách tia sét xanh đậm và vàng điện.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b1433,#070d24);--band:light-dark(#111d48,#0c1638);--ink:#f1f4ff;--mut:#a9b5dc;--y:#ffd400;--b:#36a3ff;--line:#26386f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--y)}h1,h2,h3{line-height:1.08;margin:0}.w{max-width:1240px;margin:auto;padding:0 18px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(7,13,36,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:18px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto}.links a{flex:none;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}.links a:hover{color:var(--ink);background:#16245a}
+.hero{background:var(--band);border-bottom:4px solid var(--y)}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding-block:36px;align-items:center}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.tag{color:var(--y);font-weight:500;font-size:15px;margin:0 0 10px}
+.hero h1{font-size:clamp(44px,7vw,80px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--y)}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em;margin:16px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--y);color:#141000}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.frame{position:relative;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1230;aspect-ratio:4/3;max-height:640px;width:100%}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{font-size:13px;color:var(--mut);margin-top:8px}
+section{padding-block:56px}section.alt{background:var(--band)}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:10px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:46em}
+</style>
+<nav><div class="w"><a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ffd400"/><path d="M19 4 8 19h7l-2 11 11-15h-7z" fill="#0b1433"/></svg>Thunder Bolt</a>
+<div class="links"><a href="#robot">Robot</a><a href="#chien-thuat">Chiến thuật</a><a href="#ban-ve">Bản vẽ</a><a href="#so-do-mach">Nối dây</a><a href="#linh-kien">Linh kiện</a><a href="#doi">Đội</a></div></div></nav>
+<header class="hero" id="top"><div class="w">
+<div><p class="tag">FAnRoC 2026–2027 · Bảng Robotics</p>
+<h1>Thunder <span>Bolt</span></h1>
+<p class="lead">Robot bánh mecanum đi ngang, đi chéo nhanh như tia sét. Con lăn hút bóng, thùng trượt lên ray đổ bóng lên Núi Xanh, tay cắm cờ lên đỉnh núi và chạy dọc Thang Cứu Hỏa.</p>
+<div class="btns"><a class="btn" href="robot.html">Lái thử robot 3D</a><a class="btn o" href="#chien-thuat">Xem chiến thuật</a></div></div>
+<div><div class="frame"><iframe src="robot.html" title="Mô hình 3D robot Thunder Bolt" allow="fullscreen" loading="lazy"></iframe></div>
+<p class="cap">Kéo để xoay 360°. Phím 1–6 chạy nhiệm vụ, WASD để lái. Bấm "Lái thử robot 3D" để mở toàn trang.</p></div>
+</div></header>
+<style>
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.spec div{background:var(--bg);padding:20px}
+.spec b{display:block;font-size:30px;font-weight:800;color:var(--y);line-height:1.1}
+.spec span{color:var(--mut);font-size:15px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+.parts article{border-left:4px solid var(--b);padding:2px 0 2px 16px;border-radius:0}
+.parts h3{font-size:19px;margin-bottom:6px}.parts p{margin:0;color:var(--mut)}
+</style>
+<section id="robot"><div class="w">
+<h2>Robot gọn trong 300 mm, hút bóng bằng con lăn</h2>
+<p class="sub">Con lăn và dốc dẫn bóng nằm gọn ở mũi robot nên cả robot dài 297 mm, rộng 299 mm lúc xuất phát. Khi cắm cờ, tay cắm cờ vươn ra phía trước, robot dài nhất 461 mm, chỉ mở rộng một chiều.</p>
+<div class="spec">
+<div><b>4</b><span>bánh mecanum, mỗi bánh 1 motor DC TT</span></div>
+<div><b>5 / 5</b><span>servo MG996R, trong đó 2 bản quay 360°</span></div>
+<div><b>2 × 18650</b><span>pin nối tiếp, có công tắc nguồn</span></div>
+<div><b>ThingBot</b><span>mạch điều khiển, lái bằng tay cầm PS2</span></div>
+</div>
+<div class="parts">
+<article><h3>Con lăn hút bóng + dốc</h3><p>Hai con lăn nối dây chun, quay bằng servo 360°, kéo bóng lăn lên dốc vào thùng. Quay ngược là nhả bóng ra Khu vực Chữa Cháy, không cần cửa xả riêng.</p></article>
+<article><h3>Thùng trượt trên ray</h3><p>Servo kéo thùng trượt lên hai thanh ray nhôm, lên tới đỉnh thì thùng nghiêng đổ bóng xanh qua máng lên rãnh Núi Xanh.</p></article>
+<article><h3>Tay cắm cờ</h3><p>Cờ kẹp ở đầu tay dài 245 mm. Tay quay ra trước đưa cờ tới ngay trên lỗ đỉnh núi rồi mở kẹp cho cờ rơi cắm xuống.</p></article>
+<article><h3>Cột, móc và con lăn chạy xà</h3><p>Móc trên thanh trượt kiểu ống lồng nâng lên thanh xà rồi kéo robot lên. Con lăn trên móc (servo 360°) đưa robot dọc xà từ Khu vực Đất sang Khu vực Nước.</p></article>
+</div></div></section>
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.step .pt{align-self:flex-start;background:var(--y);color:#141000;font-weight:800;border-radius:999px;padding:4px 12px;font-size:15px}
+.step h3{font-size:21px}.step p{margin:0;color:var(--mut)}
+.order{margin-top:28px;display:flex;flex-direction:column;gap:6px}
+.order div{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;gap:10px}
+.order i{font-style:normal;font-weight:800;color:var(--y);font-size:20px}
+</style>
+<section id="chien-thuat" class="alt"><div class="w">
+<h2>Bốn nhiệm vụ, một lượt chạy</h2>
+<p class="sub">Điểm số lấy theo trang luật FAnRoC. Thứ tự dưới đây là kế hoạch của đội, sẽ chỉnh lại sau khi tập trên sân thật.</p>
+<div class="steps">
+<div class="step"><span class="pt">5 điểm / bóng</span><h3>Dập tắt Điểm Cháy</h3><p>Con lăn hút bóng cam, lái tới Khu vực Chữa Cháy, cho con lăn quay ngược nhả bóng.</p></div>
+<div class="step"><span class="pt">5 · 10 · 15 điểm</span><h3>Gieo lại Mầm Xanh</h3><p>Hút bóng xanh, áp sát rãnh Ngọn Núi Xanh, thùng trượt lên ray và nghiêng đổ bóng.</p></div>
+<div class="step"><span class="pt">20 hoặc 40 điểm</span><h3>Chinh phục Đỉnh Núi</h3><p>Tay cắm cờ đưa Lá Cờ tới trên lỗ đỉnh núi rồi thả cho cờ cắm xuống, đứng vững không nghiêng quá 45°.</p></div>
+<div class="step"><span class="pt">+0.05 · +0.10 · +0.20</span><h3>Leo Thang Cứu Hỏa</h3><p>Bám xà từ Khu vực Đất, chạy dọc xà sang Khu vực Nước. Càng đi xa hệ số nhân càng cao.</p></div>
+</div>
+<div class="order">
+<div><i>1</i><span>Bật con lăn, căn bóng cam vào giữa con lăn bằng đi ngang, đi chéo</span></div>
+<div><i>2</i><span>Quay đầu về Khu vực Chữa Cháy, con lăn quay ngược nhả bóng</span></div>
+<div><i>3</i><span>Gom bóng xanh, đổ lên rãnh Núi Xanh</span></div>
+<div><i>4</i><span>Cắm Lá Cờ lên đỉnh núi</span></div>
+<div><i>5</i><span>Chạy về Khu vực Đất dưới Thang Cứu Hỏa, móc lên xà rồi chạy dọc xà sang Khu vực Nước trước khi hết giờ</span></div>
+</div></div></section>
+<style>
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-bottom:22px}
+.cost div{background:var(--y);color:#141000;border-radius:16px;padding:18px 20px}
+.cost div:nth-child(2){background:var(--b);color:#03142b}
+.cost b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500}
+td:nth-child(n+4),th:nth-child(n+4){text-align:end;white-space:nowrap}
+@media(max-width:600px){td:nth-child(n+4){text-align:start}}
+</style>
+<section id="ban-ve" class="alt"><div class="w">
+<h2>Bản vẽ kích thước</h2>
+<p class="sub">Ba hình chiếu và bảng số đo để cắt, lắp. Số đo là dự kiến, đo lại sân thật trước khi cắt.</p>
+<a href="ban-ve.png"><img src="ban-ve.png" alt="Bản vẽ kích thước robot Thunder Bolt: nhìn bên lúc xuất phát, nhìn bên khi thi đấu, nhìn từ trên và bảng kích thước" style="width:100%;height:auto;border-radius:16px;background:#fff;display:block"></a>
+</div></section>
+<section id="so-do-mach"><div class="w">
+<h2>Sơ đồ nối dây</h2>
+<p class="sub">Pin qua công tắc vào ThingBot, 4 motor TT ở cổng M1–M4, 5 servo ở S1–S5, đầu thu PS2. Tên cổng là tên chung, đối chiếu với chữ in trên mạch thật.</p>
+<a href="so-do-mach.png"><img src="so-do-mach.png" alt="Sơ đồ nối dây: khay pin 2×18650 qua công tắc vào ThingBot, 4 motor TT ở M1 đến M4, 5 servo MG996R ở S1 đến S5, đầu thu tay cầm PS2" style="width:100%;height:auto;border-radius:16px;background:#fff;display:block"></a>
+</div></section>
+<section id="linh-kien"><div class="w">
+<h2>Linh kiện và chi phí</h2>
+<p class="sub">Giá ước tính theo shop linh kiện trong nước, cập nhật khi mua thật. Chưa tính mạch ThingBot (hỏi ban tổ chức).</p>
+<div class="cost"><div><b>1.718.000đ</b>tổng ước tính</div><div><b>429.500đ</b>mỗi người (đội 4 người)</div></div>
+<table class="stack"><thead><tr><th>Nhóm</th><th>Linh kiện</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead><tbody>
+<tr><td>Điện tử</td><td>Mạch ThingBot</td><td>1 cái</td><td>Hỏi BTC</td><td>–</td></tr>
+<tr><td>Điện tử</td><td>Tay cầm PS2 không dây + đầu thu</td><td>1 bộ</td><td>200.000đ</td><td>200.000đ</td></tr>
+<tr><td>Điện tử</td><td>Servo MG996R (bánh răng kim loại)</td><td>5 cái</td><td>100.000đ</td><td>500.000đ</td></tr>
+<tr><td>Di chuyển</td><td>Motor DC TT vàng</td><td>4 cái</td><td>20.000đ</td><td>80.000đ</td></tr>
+<tr><td>Di chuyển</td><td>Bộ 4 bánh mecanum (2 trái + 2 phải) lỗ trục motor TT</td><td>1 bộ</td><td>320.000đ</td><td>320.000đ</td></tr>
+<tr><td>Nguồn</td><td>Pin 18650 loại tốt</td><td>2 viên</td><td>60.000đ</td><td>120.000đ</td></tr>
+<tr><td>Nguồn</td><td>Khay pin 2 cell 18650 nối tiếp</td><td>1 cái</td><td>15.000đ</td><td>15.000đ</td></tr>
+<tr><td>Nguồn</td><td>Công tắc nguồn</td><td>1 cái</td><td>8.000đ</td><td>8.000đ</td></tr>
+<tr><td>Nguồn</td><td>Sạc pin 18650</td><td>1 cái</td><td>70.000đ</td><td>70.000đ</td></tr>
+<tr><td>Khung</td><td>Tấm Formex (đế robot)</td><td>1 tấm</td><td>80.000đ</td><td>80.000đ</td></tr>
+<tr><td>Khung</td><td>Thùng nhựa chứa bóng (nhựa dẻo PP)</td><td>1 cái</td><td>30.000đ</td><td>30.000đ</td></tr>
+<tr><td>Khung</td><td>Thanh nhôm / ống nhựa (cột leo, ray nâng thùng, tay cắm cờ, móc)</td><td>1 bộ</td><td>50.000đ</td><td>50.000đ</td></tr>
+<tr><td>Con lăn</td><td>Ống nhựa Ø20 + trục làm 2 con lăn hút bóng</td><td>1 bộ</td><td>30.000đ</td><td>30.000đ</td></tr>
+<tr><td>Con lăn</td><td>Dây chun / dây curoa nối 2 con lăn</td><td>1 bộ</td><td>10.000đ</td><td>10.000đ</td></tr>
+<tr><td>Con lăn</td><td>Tấm nhựa làm dốc dẫn bóng + 2 tấm chắn</td><td>1 tấm</td><td>25.000đ</td><td>25.000đ</td></tr>
+<tr><td>Cơ cấu</td><td>Kẹp lò xo nhỏ giữ Lá Cờ ở đầu tay cắm cờ</td><td>1 cái</td><td>10.000đ</td><td>10.000đ</td></tr>
+<tr><td>Phụ kiện</td><td>Bộ ốc vít M3 + trụ đồng + đai ốc</td><td>1 bộ</td><td>50.000đ</td><td>50.000đ</td></tr>
+<tr><td>Phụ kiện</td><td>Dây rút nhựa</td><td>1 túi</td><td>15.000đ</td><td>15.000đ</td></tr>
+<tr><td>Phụ kiện</td><td>Dây nối dài servo / motor</td><td>1 bộ</td><td>25.000đ</td><td>25.000đ</td></tr>
+<tr><td>Phụ kiện</td><td>Súng bắn keo + keo nến</td><td>1 bộ</td><td>60.000đ</td><td>60.000đ</td></tr>
+<tr><td>Lá Cờ</td><td>Lá cờ đỏ sao vàng 70–100mm (tỉ lệ 2:3) + cột 120–150mm</td><td>2 cái</td><td>10.000đ</td><td>20.000đ</td></tr>
+</tbody></table></div></section>
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.mem{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:center}
+.av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--y);color:#141000;display:grid;place-items:center;font-weight:800;font-size:22px}
+.mem h3{font-size:18px}.mem p{margin:2px 0 0;color:var(--mut);font-size:15px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section id="doi" class="alt"><div class="w">
+<h2>Đội hình Thunder Bolt</h2>
+<p class="sub">Đội 4 học sinh. Tên thành viên để trống, đội tự điền vào.</p>
+<div class="team">
+<div class="mem"><div class="av">1</div><div><h3>Tên thành viên</h3><p>Người lái chính</p></div></div>
+<div class="mem"><div class="av">2</div><div><h3>Tên thành viên</h3><p>Human Player</p></div></div>
+<div class="mem"><div class="av">3</div><div><h3>Tên thành viên</h3><p>Cơ khí: con lăn, ray thùng, tay cờ, móc leo</p></div></div>
+<div class="mem"><div class="av">4</div><div><h3>Tên thành viên</h3><p>Lập trình ThingBot và tay cầm PS2</p></div></div>
+</div></div></section>
+<footer><div class="w">Thunder Bolt · FAnRoC 2026–2027 · Mô hình 3D và chi phí là bản phác của đội, chưa phải thiết kế cuối cùng.</div></footer>
+</body>
+</html>
