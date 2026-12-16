@@ -55,14 +55,20 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #sh,#ss{position:absolute;display:none;gap:8px}#sh{right:186px;bottom:196px}#ss{left:186px;bottom:24px}
 .pill{min-height:44px;padding:0 12px;border-radius:22px;background:rgba(20,30,70,.92);font-size:14px}
 .joyon .joy,.joyon #pad{display:block}.joyon #sh,.joyon #ss{display:flex}
-@media (max-width:700px){#pad{right:auto;left:50%;margin-left:-85px;bottom:180px}#sh{right:auto;left:50%;transform:translateX(-50%);bottom:360px}.joyon #ss{display:none}#hint{max-width:calc(100% - 24px);top:56px}}
+@media (max-width:700px){#stage{height:78svh}
+.joy{width:120px;height:120px;bottom:12px}#jL{left:10px}#jR{right:10px}.joy i{width:50px;height:50px;margin:-25px}
+#pad{right:8px;left:auto;margin:0;bottom:158px;width:140px;height:140px}
+.ps{width:48px;height:48px;font-size:12px}.ps b{font-size:18px}
+.tri{left:46px;top:0}.cir{right:0;top:46px}.crs{left:46px;bottom:0}.sq{left:0;top:46px}
+#sh{left:8px;right:auto;transform:none;bottom:158px;flex-direction:column}.pill{font-size:13px;min-height:40px}
+.joyon #ss{display:none}#hint{max-width:calc(100% - 24px);top:100px;font-size:13px}#score{font-size:12px;top:56px;right:8px}}
 #stage.fs{position:fixed;inset:0;height:100vh;height:100dvh;max-width:none;min-height:0;margin:0;z-index:30;background:var(--bg)}
 body.fsb{overflow:hidden}
 #fsbar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:none;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 16px)}
 #fsbar button{min-height:42px;padding:0 10px;font-size:14px;background:rgba(20,30,70,.92)}
 #fsbtn{position:absolute;top:8px;left:50%;transform:translateX(-50%);min-height:42px;font-size:14px;background:rgba(20,30,70,.92)}
 #shotbtn{position:absolute;top:8px;left:calc(50% + 100px);min-height:42px;font-size:14px;background:#ffcf33;color:#1a1400;border-color:#ffcf33;font-weight:700}
-@media (max-width:700px){#fsbtn{left:30%}#shotbtn{left:auto;right:12px;top:52px}}
+@media (max-width:700px){#fsbtn{left:8px;transform:none}#shotbtn{left:auto;right:8px;top:8px}}
 .fs #shotbtn{display:none}
 .fs #fsbar{display:flex}.fs #fsbtn{display:none}.fs #hint{top:112px}.fs #score{top:112px}
 @media (min-width:1000px){.fs #hint,.fs #score{top:62px}}
@@ -422,8 +428,8 @@ const keyCmd=()=>{const k=c=>keys.has(c)?1:0;setCmd(k('w')-k('s'),k('d')-k('a'),
 addEventListener('keydown',e=>{const c=e.key.toLowerCase();if(c===' '){setCmd(0,0,0);keys.clear();e.preventDefault();return}
 if('wasdqe'.includes(c)&&c.length===1&&!busy){keys.add(c);manualStart();keyCmd()}});
 addEventListener('keyup',e=>{const c=e.key.toLowerCase();if(keys.delete(c))keyCmd()});
-const joy=(el,cb)=>{const k=el.firstElementChild,RR=55;let id=null;
-const mv=e=>{const r=el.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const d=Math.hypot(dx,dy);
+const joy=(el,cb)=>{const k=el.firstElementChild;let RR=55;let id=null;
+const mv=e=>{const r=el.getBoundingClientRect();RR=r.width*.37;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const d=Math.hypot(dx,dy);
 if(d>RR){dx*=RR/d;dy*=RR/d}k.style.transform=`translate(${dx}px,${dy}px)`;const dz=v=>Math.abs(v)<.12?0:v;cb(dz(dx/RR),dz(dy/RR))};
 el.addEventListener('pointerdown',e=>{e.preventDefault();if(busy){say('Đang chạy nhiệm vụ – chờ xong rồi lái.');return}id=e.pointerId;el.setPointerCapture(id);manualStart();mv(e)});
 el.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});
@@ -487,6 +493,7 @@ $('fsbtn').onclick=()=>fsOn(true);$('bFs').onclick=()=>fsOn(true);$('fsx').oncli
 addEventListener('keydown',e=>{if(e.key==='Escape'&&st.classList.contains('fs'))fsOn(false);if(e.key.toLowerCase()==='f'&&!e.repeat&&!e.metaKey&&!e.ctrlKey)fsOn(!st.classList.contains('fs'))});
 const joyOn=on=>{st.classList.toggle('joyon',on);$('bJoy').setAttribute('aria-pressed',on)};
 $('bJoy').onclick=()=>joyOn(!st.classList.contains('joyon'));joyOn(coarse);
+if(coarse||innerWidth<700){showLab=false;labEl.style.display='none';$('bLab').setAttribute('aria-pressed','false')}
 const OBS=[[-60.5,12,1.7],[-60.5,78,1.7],[60,-55,14.6]];
 const hits=(x,z,h)=>{const c=Math.cos(h),sn=Math.sin(h),x1=15.5;for(const [ox,oz,r] of OBS){const dx=ox-x,dz=oz-z,lx=dx*c-dz*sn,lz=dx*sn+dz*c;
 const qx=Math.max(-15.5,Math.min(x1,lx)),qz=Math.max(-14.8,Math.min(14.8,lz));if((lx-qx)**2+(lz-qz)**2<r*r)return true}return false};
